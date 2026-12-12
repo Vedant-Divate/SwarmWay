@@ -139,10 +139,10 @@ export function BenchmarksScreen({ isOffline, onNavigate }: BenchmarksScreenProp
     const load = async () => {
       try {
         const [sumRes, envRes] = await Promise.all([
-          fetch('/public/benchmarks/summary.json', {
+          fetch('/benchmarks/summary.json', {
             headers: { Accept: 'application/json' },
           }),
-          fetch('/public/benchmarks/environment.json', {
+          fetch('/benchmarks/environment.json', {
             headers: { Accept: 'application/json' },
           }),
         ]);
