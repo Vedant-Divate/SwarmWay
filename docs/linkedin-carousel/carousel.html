@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swarmway — LinkedIn Carousel (source)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#E7E2D6; font-family:'Plus Jakarta Sans', Arial, sans-serif; }
+  .slide {
+    width:1080px; height:1350px; margin:0 auto 40px; position:relative;
+    background:#F6F5F1; color:#171614; padding:54px 64px 48px; overflow:hidden;
+  }
+  .top { display:flex; justify-content:space-between; align-items:baseline;
+    font-family:'IBM Plex Mono', monospace; font-size:15px; letter-spacing:.14em; }
+  .top .brand { font-weight:600; }
+  .top .brand b { color:#1E40AF; }
+  .top .idx { color:#8A8578; }
+  .rule { height:1px; background:#DCD5C6; margin:22px 0 0; }
+  .kicker { font-family:'IBM Plex Mono', monospace; font-size:15px; letter-spacing:.18em;
+    color:#1E40AF; font-weight:600; margin-top:44px; }
+  h1 { font-size:60px; line-height:1.06; font-weight:800; letter-spacing:-.02em; margin-top:18px; }
+  .sub { font-size:23px; line-height:1.5; color:#4A453C; font-weight:500; margin-top:20px; max-width:800px; }
+  .shot { margin-top:36px; border:1px solid #D8D2C2; border-radius:16px; overflow:hidden;
+    box-shadow:0 18px 40px rgba(23,22,20,.10); background:#fff; }
+  .shot img { width:100%; display:block; object-fit:cover; }
+  .cap { display:flex; justify-content:space-between; gap:24px; margin-top:18px;
+    font-family:'IBM Plex Mono', monospace; font-size:15px; color:#8A8578; }
+  .foot { position:absolute; left:64px; right:64px; bottom:44px; border-top:1px solid #DCD5C6;
+    padding-top:20px; display:flex; justify-content:space-between;
+    font-family:'IBM Plex Mono', monospace; font-size:16px; color:#6B6659; }
+  .foot b { color:#171614; font-weight:600; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:34px; }
+  .stat { border:1px solid #D8D2C2; border-radius:14px; padding:22px 26px; background:#FBFAF6; }
+  .stat .n { font-size:44px; font-weight:800; letter-spacing:-.02em; }
+  .stat .n span { color:#1E40AF; }
+  .stat .l { font-family:'IBM Plex Mono', monospace; font-size:15px; color:#6B6659; margin-top:6px; line-height:1.5; }
+  .links { display:flex; gap:14px; margin-top:26px; }
+  .link { flex:1; border:1px solid #171614; border-radius:12px; padding:16px 18px; }
+  .link .t { font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:.14em; color:#8A8578; }
+  .link .v { font-size:19px; font-weight:700; margin-top:5px; word-break:break-all; }
+  .flow { display:flex; align-items:center; gap:18px; margin-top:26px;
+    font-family:'IBM Plex Mono', monospace; font-size:17px; }
+  .flow .arr { color:#B6AF9E; }
+  .flow .ok { color:#9F1239; font-weight:600; }
+  .flow .warn { color:#92400E; font-weight:600; }
+  .flow .go { color:#1E40AF; font-weight:600; }
+</style>
+</head>
+<body>
+
+<!-- Slide 1 -->
+<section class="slide">
+  <div class="top"><div class="brand">SWARMWAY <b>•</b> MAPF WORKBENCH</div><div class="idx">01 / 04</div></div>
+  <div class="rule"></div>
+  <div class="kicker">MULTI-AGENT PATH FINDING</div>
+  <h1>Many robots.<br>One shared floor.</h1>
+  <p class="sub">Swarmway makes optimal coordination visible — every conflict, constraint and replan, step by step.</p>
+  <div class="shot"><img src="assets/01-landing.png" style="height:690px; object-position:top;"></div>
+  <div class="cap"><span>Fig. 01 — swarm-way.vercel.app</span><span>Live solver connected</span></div>
+  <div class="foot"><span>Optimal for sum-of-costs · 4-connected · stay-at-goal</span><b>swarm-way.vercel.app</b></div>
+</section>
+
+<!-- Slide 2 -->
+<section class="slide">
+  <div class="top"><div class="brand">SWARMWAY <b>•</b> MAPF WORKBENCH</div><div class="idx">02 / 04</div></div>
+  <div class="rule"></div>
+  <div class="kicker">SEE IT IN ACTION</div>
+  <h1>Paths that<br>never collide.</h1>
+  <p class="sub">A full multi-agent plan in 3D — play, pause and scrub every timestep.</p>
+  <div class="shot"><img src="assets/02-workspace-3d-board.png" style="height:730px; object-position:top;"></div>
+  <div class="cap"><span>Fig. 02 — Workspace, 3D board + inspector</span><span>t = 0</span></div>
+  <div class="foot"><span>3D playback · timestep scrubber · accessible inspector</span><b>Try it live</b></div>
+</section>
+
+<!-- Slide 3 -->
+<section class="slide">
+  <div class="top"><div class="brand">SWARMWAY <b>•</b> MAPF WORKBENCH</div><div class="idx">03 / 04</div></div>
+  <div class="rule"></div>
+  <div class="kicker">UNDER THE HOOD — CBS</div>
+  <h1>Optimality, one<br>conflict at a time.</h1>
+  <p class="sub">Conflict-Based Search branches on conflicts: impose a constraint, replan one agent, keep the cheaper branch.</p>
+  <div class="shot"><img src="assets/03-search-constraint-tree.png" style="height:640px; object-position:top;"></div>
+  <div class="cap"><span>Fig. 03 — Constraint Tree explorer, live solve</span><span>Empty 16×16 · 10 agents</span></div>
+  <div class="flow"><span class="ok">◆ Conflict</span><span class="arr">→</span><span class="warn">⊘ Constraint</span><span class="arr">→</span><span class="go">Replan · cheaper branch wins</span></div>
+  <div class="foot"><span>Vertex + edge conflicts · spacetime constraints</span><b>Search tab</b></div>
+</section>
+
+<!-- Slide 4 -->
+<section class="slide">
+  <div class="top"><div class="brand">SWARMWAY <b>•</b> MAPF WORKBENCH</div><div class="idx">04 / 04</div></div>
+  <div class="rule"></div>
+  <div class="kicker">ENGINEERING BEHIND IT</div>
+  <h1>Built to be verified,<br>not just shown.</h1>
+  <div class="shot" style="margin-top:30px;"><img src="assets/04-benchmarks.png" style="height:330px; object-position:top;"></div>
+  <div class="stats">
+    <div class="stat"><div class="n">13<span>/24</span></div><div class="l">CBS solved at 60s budget<br>median SoC 226 where it solves</div></div>
+    <div class="stat"><div class="n">20<span>/24</span></div><div class="l">Prioritized baseline solved<br>median SoC 336.5 — faster, costlier</div></div>
+  </div>
+  <p class="sub" style="font-size:20px; margin-top:24px;">Pure-Python CBS + space-time A* · independent validity checker · brute-force cross-checks · property suite. Timeouts count as failures — never dropped.</p>
+  <div class="links">
+    <div class="link"><div class="t">LIVE APP</div><div class="v">swarm-way.vercel.app</div></div>
+    <div class="link"><div class="t">SOURCE</div><div class="v">github.com/Vedant-Divate/SwarmWay</div></div>
+    <div class="link"><div class="t">DEMO VIDEO</div><div class="v">youtu.be/No3Ur-CroiA</div></div>
+  </div>
+  <div class="foot"><span>Run 20261105-1754-5db8a24-dirty-headline</span><b>MIT · ODC-BY data</b></div>
+</section>
+
+</body>
+</html>
